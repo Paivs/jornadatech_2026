@@ -1,3 +1,52 @@
+function showEventPopup() {
+  const popup = document.querySelector("#event-popup");
+  if (!popup?.showModal) return;
+
+  const dates = [...document.querySelectorAll("#programacao .day time[datetime]")];
+  if (!dates.length) return;
+
+  const dateParts = new Intl.DateTimeFormat("pt-BR", {
+    timeZone: "America/Sao_Paulo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const localDate = Object.fromEntries(dateParts.map(({ type, value }) => [type, value]));
+  const today = `${localDate.year}-${localDate.month}-${localDate.day}`;
+  const day = dates.find((date) => date.dateTime === today)?.closest(".day");
+  const opening = new Date(dates[0].dateTime);
+  opening.setUTCDate(opening.getUTCDate() - 1);
+  const isEve = today === opening.toISOString().slice(0, 10);
+  if (!day && !isEve) return;
+
+  const storageKey = `jornada-popup-${today}`;
+  try {
+    if (sessionStorage.getItem(storageKey)) return;
+  } catch {
+    // O aviso também funciona quando o navegador bloqueia o armazenamento.
+  }
+
+  popup.querySelector("#event-popup-title").textContent = isEve ? "É amanhã!!!" : "Hoje tem Jornada!";
+  popup.querySelector("#event-popup-message").textContent = isEve
+    ? "Prepare-se para a Jornada Tecnológica DEV 2026. De 1 a 4 de dezembro, venha conhecer os projetos das turmas!"
+    : `${Number(localDate.day)} de dezembro · Confira os projetos de hoje e venha torcer pelas equipes!`;
+
+  if (day) {
+    const sessions = [...day.querySelectorAll(".session")].map((session) => session.cloneNode(true));
+    popup.querySelector(".event-popup-sessions").append(...sessions);
+  }
+
+  popup.querySelector("a").addEventListener("click", () => popup.close());
+  popup.showModal();
+  try {
+    sessionStorage.setItem(storageKey, "1");
+  } catch {
+    // O armazenamento só serve para evitar repetir o aviso na mesma aba.
+  }
+}
+
+showEventPopup();
+
 const canvas = document.querySelector("#orb");
 const context = canvas.getContext("2d");
 
