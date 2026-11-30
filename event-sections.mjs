@@ -6,12 +6,12 @@ const escapeHtml = (value) => value.replace(/[&<>"']/g, (character) => ({
 })[character]);
 
 function renderSession(period, hours, groups) {
-  const rows = Object.entries(groups).map(([className, count]) =>
-    `<li><span>${className}</span><span>${groupCount(count)}</span></li>`
+  const rows = groups.map(([className, projectName]) =>
+    `<li><span>${escapeHtml(projectName)}</span><span>${escapeHtml(className)}</span></li>`
   ).join("");
   return `<div class="session">
     <h4>${period} <span>${hours}</span></h4>
-    <ul aria-label="Turmas da ${period.toLowerCase()}">${rows}</ul>
+    <ol aria-label="Apresentações da ${period.toLowerCase()}">${rows}</ol>
   </div>`;
 }
 

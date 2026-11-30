@@ -91,7 +91,7 @@ h2 { font-size: clamp(2.2rem, 5vw, 4rem); margin-top: .55rem; }
 .session h4, .session li { display: flex; justify-content: space-between; align-items: baseline; gap: .45rem; }
 .session h4 { font-size: .92rem; font-weight: 900; }
 .session h4 span { font-size: .8rem; font-weight: 600; white-space: nowrap; }
-.session ul { margin-top: .48rem; }
+.session ol { margin-top: .48rem; }
 .session li { padding-block: .19rem; font-size: .86rem; color: var(--muted); }
 .session li span:first-child { color: var(--ink); font-weight: 600; }
 .schedule-visit { margin-top: 1.1rem; }

@@ -1,8 +1,56 @@
 export const schedule = [
-  ["Terça-feira", { "2IDA-SS": 3, "3MD": 2 }, { "2TD2": 1, "3TD": 4 }],
-  ["Quarta-feira", { "1IDA-SS": 2, "2MD": 3 }, { "1IDA-SS": 2, "2TD1": 2, "2TD2": 1 }],
-  ["Quinta-feira", { "2IDA-SS": 2, "3MD": 2, "2TD2": 1 }, { "2TD2": 1, "3TD": 4 }],
-  ["Sexta-feira", { "1IDA-SS": 3, "2MD": 1, "3MD": 1 }, { "1IDA-SS": 1, "2TD1": 3, "2TD2": 1 }],
+  ["Terça-feira", [
+    ["2IDA-SS", "Wisen"],
+    ["2MD", "LabSchedule"],
+    ["2IDA-SS", "Visora"],
+    ["2IDA-SS", "ConectaSus"],
+    ["3MD", "FactoryFlow"],
+  ], [
+    ["2TD2", "BeautySchedule"],
+    ["3TD", "EnergyGrid"],
+    ["3TD", "EventFlow"],
+    ["2TD1", "SolarControl"],
+    ["3TD", "JobMatch"],
+  ]],
+  ["Quarta-feira", [
+    ["1IDA-SS", "CineClub"],
+    ["3MD", "EduTrack Pro"],
+    ["1IDA-SS", "StudyMatch"],
+    ["2MD", "SmartParking"],
+    ["1IDA-SS", "EnergyMonitor"],
+  ], [
+    ["1IDA-SS", "EventNow"],
+    ["3TD", "SmartBuilding"],
+    ["2TD1", "HomeServices"],
+    ["1IDA-SS", "PetConnect"],
+    ["2TD2", "CarCare"],
+  ]],
+  ["Quinta-feira", [
+    ["2MD", "RoboParts"],
+    ["2IDA-SS", "Greenly"],
+    ["3MD", "PredictMaint"],
+    ["2IDA-SS", "CineAstra"],
+    ["3MD", "LogiTrack"],
+  ], [
+    ["2TD2", "EcoCollect"],
+    ["2TD2", "FindIt"],
+    ["3TD", "SafeCity"],
+    ["2TD1", "RoboParts"],
+    ["3TD", "WaterControl"],
+  ]],
+  ["Sexta-feira", [
+    ["2MD", "TechRental"],
+    ["1IDA-SS", "MakerLab"],
+    ["3MD", "TechAssist Pro"],
+    ["1IDA-SS", "GameHub"],
+    ["1IDA-SS", "FoodCampus"],
+  ], [
+    ["3TD", "RoboLab Manager"],
+    ["2TD1", "SchoolHelpDesk"],
+    ["3TD", "IndustrialAlert"],
+    ["2TD1", "VolunteerConnect"],
+    ["2TD2", "ElectroSafe"],
+  ]],
 ];
 
 // O primeiro nome de cada equipe identifica o gerente de projetos.
